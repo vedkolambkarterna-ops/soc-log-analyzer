@@ -11,6 +11,21 @@ python -m unittest -v
 
 The synthetic sample should produce one medium and one high severity alert. IP addresses use the documentation-only TEST-NET range. The input is JSON Lines with timezone-aware ISO timestamps, source_ip, username, and outcome (success or failure).
 
+## Sample output excerpt
+
+At 10:04 UTC the fifth failure triggers the first alert. A success for the same IP and user then triggers the second alert and clears the failure history. Both identifiers must be nonblank strings.
+
+```json
+{
+  "rule": "repeated_auth_failures",
+  "severity": "medium",
+  "timestamp": "2026-01-01T10:04:00Z",
+  "source_ip": "192.0.2.10",
+  "username": "demo-user",
+  "failures": 5
+}
+```
+
 ## Analyst workflow
 
 Review alert context, confirm whether the login was legitimate, check MFA and related activity, and document the incident. Alerts are leads, not proof of compromise.

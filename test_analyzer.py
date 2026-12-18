@@ -6,6 +6,15 @@ def event(minute, outcome="failure", user="demo"):
             "source_ip": "192.0.2.10", "username": user, "outcome": outcome}
 
 class DetectionTests(unittest.TestCase):
+    def test_missing_correlation_values(self):
+        for field in ("source_ip", "username"):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                detect([{**event(1), field: " "}])
+
+    def test_inclusive_window_and_reset(self):
+        events = [event(0), event(10), event(10, "success"), event(10)]
+        self.assertEqual([a["severity"] for a in detect(events, threshold=2)], ["medium", "high"])
+
     def test_alert_and_escalation(self):
         alerts = detect([event(i) for i in range(5)] + [event(5, "success")])
         self.assertEqual([a["severity"] for a in alerts], ["medium", "high"])

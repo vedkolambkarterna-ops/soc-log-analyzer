@@ -17,6 +17,8 @@ def detect(events, threshold=5, window_minutes=10):
     for event in sorted(events, key=timestamp):
         now = timestamp(event)
         key = (event["source_ip"], event["username"])
+        if any(not isinstance(field, str) or not field.strip() for field in key):
+            raise ValueError("Source IP and username must be nonblank strings")
         queue = failures[key]
         while queue and now - queue[0] > timedelta(minutes=window_minutes):
             queue.popleft()
