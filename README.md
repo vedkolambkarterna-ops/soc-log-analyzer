@@ -26,6 +26,33 @@ At 10:04 UTC the fifth failure triggers the first alert. A success for the same 
 }
 ```
 
+## Check the rolling window boundary
+
+The first five failures span exactly four minutes. A four-minute window includes all five, while a three-minute window drops the first failure before the fifth arrives.
+
+Run from the repository root in Bash or Zsh.
+
+```sh
+python <<'PY'
+import json
+from analyzer import detect
+
+with open("sample.jsonl", encoding="utf-8") as source:
+    data = [json.loads(line) for line in source if line.strip()]
+
+for minutes in (4, 3):
+    alerts = detect(data, window_minutes=minutes)
+    print(minutes, [a["rule"] for a in alerts])
+PY
+```
+
+Expected output
+
+```text
+4 ['repeated_auth_failures']
+3 []
+```
+
 ## Analyst workflow
 
 Review alert context, confirm whether the login was legitimate, check MFA and related activity, and document the incident. Alerts are leads, not proof of compromise.
