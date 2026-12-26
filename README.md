@@ -1,5 +1,21 @@
 # SOC Log Analyzer
 
+[Explore the interactive comparison](https://vedkolambkarterna-ops.github.io/soc.html) · [Sample results](results.json)
+
+## When does a successful login deserve review?
+
+At 10:04 UTC the fifth failure spans exactly four minutes. At 10:05 the success is five minutes from the first failure. A four-minute window therefore raises the first alert alone. A ten-minute window raises both.
+
+```mermaid
+flowchart TD
+    A["JSONL events"] --> B["Group by IP and user"]
+    B --> C["Windowed alerts"]
+```
+
+With Python 3.10+ and the standard library, run `python scenarios.py` from the repository root to reproduce the comparison. Run `python -m unittest -v` to check the results.
+
+Check device history and MFA evidence before escalating. A user who mistyped a password can produce the same pattern.
+
 A defensive authentication-log triage prototype. It correlates events by source IP and username, detects repeated failures inside a configurable rolling window, and escalates a subsequent successful login.
 
 ## Run

@@ -1,0 +1,31 @@
+{
+  "10 minutes": [
+    {
+      "rule": "repeated_auth_failures",
+      "severity": "medium",
+      "timestamp": "2026-01-01T10:04:00Z",
+      "source_ip": "192.0.2.10",
+      "username": "demo-user",
+      "failures": 5
+    },
+    {
+      "rule": "success_after_failures",
+      "severity": "high",
+      "timestamp": "2026-01-01T10:05:00Z",
+      "source_ip": "192.0.2.10",
+      "username": "demo-user",
+      "failures": 5
+    }
+  ],
+  "4 minutes": [
+    {
+      "rule": "repeated_auth_failures",
+      "severity": "medium",
+      "timestamp": "2026-01-01T10:04:00Z",
+      "source_ip": "192.0.2.10",
+      "username": "demo-user",
+      "failures": 5
+    }
+  ],
+  "3 minutes": []
+}
